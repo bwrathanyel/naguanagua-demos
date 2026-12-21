@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo para Maradicakes · Bwrathanyel Quintero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#6C4DFF;--brand2:#FF6B3D;--soft:#F3EEFF;--ink:#23194D;--cream:#FFF7EA;--yellow:#FFD23F;--teal:#10BFA6}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito','Segoe UI',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.4}
+.ribbon{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;padding:10px 18px;font-weight:900;font-size:13.5px;letter-spacing:.3px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.ribbon .dot{background:#fff;color:var(--ink);border-radius:999px;padding:3px 10px;font-weight:900;font-size:11.5px}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 42px}
+.hero{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 13px;font-weight:900;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+h1{font-family:'Fredoka','Nunito',sans-serif;font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-1px;margin-top:12px;max-width:720px}
+h1 mark{background:linear-gradient(180deg,transparent 55%,var(--yellow) 55%);color:inherit;padding:0 7px;border-radius:8px}
+.sub{font-size:18px;font-weight:700;color:#3D316C;margin-top:10px;max-width:680px}
+.shop-chip{background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--brand);padding:13px 16px;display:flex;gap:11px;align-items:center;min-width:230px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:20px;flex:0 0 48px}
+.shop-name{font-weight:900;font-size:16px;line-height:1.15}
+.shop-meta{font-size:12.5px;font-weight:800;color:#6A5C96;margin-top:2px}
+.demo-grid{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:26px;align-items:start}
+.phone{background:#23194D;border-radius:42px;padding:11px;box-shadow:0 18px 40px rgba(35,25,77,.25);position:relative}
+.phone:before{content:'';position:absolute;top:18px;left:50%;transform:translateX(-50%);width:92px;height:19px;background:#23194D;border-radius:999px;z-index:5}
+.screen{background:#F6F1E7;border-radius:32px;overflow:hidden;height:642px;display:flex;flex-direction:column}
+.chat-head{background:var(--brand);color:#fff;padding:30px 14px 12px;display:flex;align-items:center;gap:10px}
+.chat-head .avatar{width:38px;height:38px;flex:0 0 38px;font-size:16px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.65)}
+.chat-title{font-weight:900;font-size:14.5px;line-height:1.15}
+.chat-status{font-size:11.5px;font-weight:700;opacity:.9;margin-top:2px}
+.chat{flex:1;overflow-y:auto;padding:13px 11px 8px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:9px 11px;border-radius:15px;font-size:13.6px;font-weight:700;line-height:1.36;white-space:pre-line;word-wrap:break-word;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(4px);opacity:.3}to{transform:none;opacity:1}}
+.msg.bot{background:#fff;border:1.5px solid #E5DDF6;border-bottom-left-radius:5px;align-self:flex-start;color:#2E2458}
+.msg.user{background:var(--brand);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg b{font-weight:900}
+.msg .card{background:var(--soft);border:1.5px solid #DDD2F8;border-radius:11px;padding:9px 10px;margin-top:6px;font-weight:700}
+.msg .card .price{font-weight:900;color:var(--brand);font-size:14px;margin-top:2px}
+.msg small{display:block;font-size:11px;font-weight:700;color:#8574B4;margin-top:3px}
+.composer{border-top:1.5px solid #E6DEF6;background:#fff;padding:9px 9px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-start}
+.chip{border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:inherit;font-weight:900;font-size:12.6px;border-radius:999px;padding:7px 11px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .08s ease,box-shadow .08s ease}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.chip.primary{background:var(--yellow)}
+.chip.ghost{background:var(--soft)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--teal);padding:18px 18px 16px}
+.panel-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.panel-title{font-family:'Fredoka';font-size:24px;font-weight:600;line-height:1.1}
+.live{display:inline-flex;align-items:center;gap:6px;background:#E4FBF6;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900}
+.live i{width:8px;height:8px;border-radius:50%;background:#10BFA6;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--soft);border:2px solid var(--ink);border-radius:15px;padding:10px 12px}
+.stat b{display:block;font-family:'Fredoka';font-size:24px;font-weight:700;line-height:1;color:var(--brand)}
+.stat span{display:block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:#6A5C96;margin-top:4px}
+.list{display:flex;flex-direction:column;gap:9px;max-height:405px;overflow-y:auto;padding-right:2px}
+.item-card{border:2px solid var(--ink);border-radius:16px;padding:11px 12px;background:#fff}
+.item-card.new{background:#FFF6C9;box-shadow:3px 3px 0 var(--ink)}
+.item-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item-name{font-weight:900;font-size:14.5px}
+.item-id{font-size:11.5px;font-weight:900;color:#7A6AA8}
+.item-desc{font-size:12.6px;font-weight:700;color:#53477F;margin-top:3px}
+.item-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:10.8px;font-weight:900;border:1.5px solid var(--ink);border-radius:999px;padding:3px 8px;background:var(--soft)}
+.tag.y{background:var(--yellow)}.tag.t{background:#DFF9F3}.tag.c{background:#FFE6D9}
+.new-badge{background:var(--brand2);color:#fff;border:1.5px solid var(--ink);border-radius:999px;font-size:10.5px;font-weight:900;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.empty{text-align:center;border:2px dashed #C9BCE6;border-radius:16px;padding:26px 16px;color:#6A5C96;font-weight:800;font-size:14px}
+.note{font-size:12px;font-weight:800;color:#6A5C96;margin-top:10px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:24px}
+.benefit{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px 16px 15px}
+.benefit:nth-child(1){box-shadow:5px 5px 0 var(--yellow)}
+.benefit:nth-child(2){box-shadow:5px 5px 0 var(--teal)}
+.benefit:nth-child(3){box-shadow:5px 5px 0 var(--brand2)}
+.benefit .b-emoji{font-size:26px;line-height:1;margin-bottom:7px}
+.benefit b{display:block;font-family:'Fredoka';font-size:20px;font-weight:600;line-height:1.15;margin-bottom:5px}
+.benefit span{font-size:14px;font-weight:700;color:#4B4266}
+.cta{margin-top:20px;background:var(--ink);color:#fff;border-radius:24px;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.cta h3{font-family:'Fredoka';font-size:26px;font-weight:600;line-height:1.1}
+.cta p{font-size:14px;font-weight:700;color:#D9CEFF;margin-top:4px;max-width:650px}
+.cta .btn{background:var(--yellow);color:var(--ink);border:2px solid #fff;border-radius:999px;padding:10px 16px;font-weight:900;font-size:14px;text-decoration:none;white-space:nowrap}
+.foot{margin-top:14px;font-size:12px;font-weight:800;color:#6A5C96;text-align:center}
+@media(max-width:880px){.demo-grid{grid-template-columns:1fr}.phone{margin:0 auto;width:100%;max-width:400px}.panel{box-shadow:5px 5px 0 var(--teal)}.benefits{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span class="dot">DEMO PERSONALIZADA</span><span>Hecha para Maradicakes · datos de ejemplo</span><span class="dot">Naguanagua, Carabobo</span></div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">👋 Haz la prueba: toca los botones 👇</div>
+      <h1>Así se verían <mark>los pedidos</mark> de Maradicakes</h1>
+      <div class="sub">Así se vería un pedido por WhatsApp con el nombre de tu negocio: la persona pregunta, el asistente le muestra los postres y precios, arma el pedido y a ti te aparece ordenado en el panel. Haz la prueba tú 👇</div>
+    </div>
+    <div class="shop-chip"><div class="avatar">MC</div><div><div class="shop-name">Maradicakes</div><div class="shop-meta">Postres, café y cakes · Naguanagua</div></div></div>
+  </div>
+  <div class="demo-grid">
+    <div class="phone"><div class="screen">
+      <div class="chat-head"><div class="avatar">MC</div><div><div class="chat-title">Maradicakes</div><div class="chat-status" id="status">Responde al instante · en línea</div></div></div>
+      <div class="chat" id="chat"></div>
+      <div class="composer"><div class="chips" id="chips"></div></div>
+    </div></div>
+    <div class="panel">
+      <div class="panel-top"><div class="panel-title" id="panelTitle">Pedidos de Maradicakes</div><div class="live"><i></i>Vista en vivo</div></div>
+      <div class="stats" id="stats"></div>
+      <div class="list" id="list"></div>
+      <div class="note">Estos son datos de ejemplo. Cuando la adaptemos a tu negocio, usa tu WhatsApp y tus precios de verdad.</div>
+    </div>
+  </div>
+  <div class="benefits" id="benefits"></div>
+  <div class="cta"><div><h3>¿Te gusta? La adapto a tu negocio real 💛</h3><p>Hice esta demo pensando en Maradicakes, con datos de ejemplo. Si te gusta, la dejo funcionando con tus productos, tus precios y tu WhatsApp. Sin compromiso.</p></div><a class="btn" href="https://wa.me/584149429716" target="_blank" rel="noopener">Hablemos por WhatsApp</a></div>
+  <div class="foot">Hecha por Bwrathanyel Quintero, de Naguanagua 💛</div>
+</div>
+<script>
+window.DEMO = {"name": "Maradicakes", "initials": "MC", "colors": {"brand": "#C2255C", "brand2": "#FF8FA3", "soft": "#FFF0F4"}, "kind": "pedido", "greeting": "Soy el asistente de Maradicakes. ¿Qué te provoca hoy? Tenemos mini cakes, cakes temáticos y café. 🧁☕", "items": [{"emoji": "🧁", "name": "MiniCake personalizada", "desc": "Mini cake decorado a tu gusto, ideal para celebrar (ejemplo).", "price": 12, "priceLabel": "$12,00"}, {"emoji": "🎂", "name": "Cake temático", "desc": "Torta temática para cumpleaños o fechas especiales (ejemplo).", "price": 28, "priceLabel": "$28,00"}, {"emoji": "🧺", "name": "Cake picnic", "desc": "Set dulce para compartir en pareja o con amigos (ejemplo).", "price": 18, "priceLabel": "$18,00"}, {"emoji": "☕", "name": "Café + postre", "desc": "Un café de la casa con el postre del día (ejemplo).", "price": 5, "priceLabel": "$5,00"}], "sampleNames": ["Andrea", "Gabriela", "Luis", "María"], "startNumber": 61, "sampleOrder": "MiniCake personalizada + Café + postre", "sampleTotal": 17, "benefits": [{"emoji": "⚡", "title": "Te responde a toda hora", "desc": "Aunque estés horneando o atendiendo, el cliente recibe respuesta al instante y puede hacer su pedido."}, {"emoji": "🧾", "title": "Toma el pedido con calma", "desc": "Qué quiere, si es retiro o delivery y a nombre de quién. Sin ir y venir de mensajes."}, {"emoji": "📋", "title": "Todo ordenado en tu panel", "desc": "Cada pedido aparece listo para confirmar pago y entrega. No se pierde ninguna venta en el chat."}]};
+const D = window.DEMO;
+const root=document.documentElement;
+root.style.setProperty('--brand', D.colors.brand);
+root.style.setProperty('--brand2', D.colors.brand2);
+root.style.setProperty('--soft', D.colors.soft);
+document.title='Demo para '+D.name+' · Bwrathanyel Quintero';
+const chat=document.getElementById('chat'), chipsEl=document.getElementById('chips'), listEl=document.getElementById('list'), statsEl=document.getElementById('stats'), statusEl=document.getElementById('status');
+let state={items:[], total:0, delivery:'', slot:'', newCount:0, orders:[], appointments:[], busy:false};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function scrollChat(){chat.scrollTop=chat.scrollHeight;}
+function addMsg(who, html){
+  const div=document.createElement('div'); div.className='msg '+who; div.innerHTML=html; chat.appendChild(div); scrollChat(); return div;
+}
+function addUser(text){ addMsg('user', escapeHtml(text)); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function setChips(list){
+  chipsEl.innerHTML='';
+  list.forEach(btn=>{
+    const b=document.createElement('button'); b.className='chip'+(btn.primary?' primary':'')+(btn.ghost?' ghost':'');
+    b.textContent=btn.label; b.disabled=state.busy;
+    b.onclick=async()=>{ if(state.busy) return; clearChips(); if(btn.user) addUser(btn.label); await btn.onClick(); };
+    chipsEl.appendChild(b);
+  });
+}
+function clearChips(){ chipsEl.innerHTML=''; }
+async function botSay(html, delay=650){
+  statusEl.textContent='Escribiendo…';
+  await sleep(delay);
+  addMsg('bot', html); statusEl.textContent='Responde al instante · en línea';
+}
+function itemCard(item){
+  return `<b>${item.emoji} ${escapeHtml(item.name)}</b><div class="card">${escapeHtml(item.desc)}<div class="price">${item.priceLabel}</div><small>Precio de ejemplo · aquí va el tuyo</small></div>`;
+}
+function serviceCard(item){
+  return `<b>${item.emoji} ${escapeHtml(item.name)}</b><div class="card">${escapeHtml(item.desc)}<div class="price">${item.priceLabel}</div><small>Precio de ejemplo · aquí va el tuyo</small></div>`;
+}
+function renderStats(){
+  if(D.kind==='pedido'){
+    const totalNum=state.orders.reduce((a,o)=>a+o.total,0);
+    statsEl.innerHTML=`<div class="stat"><b>${state.newCount}</b><span>pedidos nuevos</span></div><div class="stat"><b>${state.orders.length}</b><span>en el panel</span></div><div class="stat"><b>${formatMoney(totalNum)}</b><span>total de ejemplo</span></div>`;
+  } else {
+    statsEl.innerHTML=`<div class="stat"><b>${state.newCount}</b><span>citas nuevas</span></div><div class="stat"><b>${state.appointments.length}</b><span>en agenda</span></div><div class="stat"><b>1 seg</b><span>de respuesta</span></div>`;
+  }
+}
+function formatMoney(n){ return '$'+Number(n).toFixed(2); }
+function renderList(){
+  const rows = D.kind==='pedido'? state.orders : state.appointments;
+  if(!rows.length){ listEl.innerHTML=`<div class="empty">Aún no hay ${D.kind==='pedido'?'pedidos nuevos':'citas nuevas'} en esta demo.<br>Toca el chat como si fueras cliente para ver cómo aparece aquí 👈</div>`; return; }
+  listEl.innerHTML='';
+  rows.forEach(r=>{
+    const card=document.createElement('div'); card.className='item-card'+(r.isNew?' new':'');
+    if(D.kind==='pedido'){
+      card.innerHTML=`<div class="item-head"><div class="item-name">${r.id} · ${escapeHtml(r.customer)} ${r.isNew?'<span class="new-badge">NUEVO</span>':''}</div><div class="item-id">${formatMoney(r.total)}</div></div><div class="item-desc">${escapeHtml(r.summary)}</div><div class="item-meta"><span class="tag y">${escapeHtml(r.delivery)}</span><span class="tag t">Pago por confirmar</span><span class="tag c">Pedido de ejemplo</span></div>`;
+    } else {
+      card.innerHTML=`<div class="item-head"><div class="item-name">${r.id} · ${escapeHtml(r.customer)} ${r.isNew?'<span class="new-badge">NUEVA</span>':''}</div><div class="item-id">${escapeHtml(r.slot)}</div></div><div class="item-desc">${escapeHtml(r.service)}</div><div class="item-meta"><span class="tag y">${escapeHtml(r.slot)}</span><span class="tag t">Por confirmar</span><span class="tag c">Cita de ejemplo</span></div>`;
+    }
+    listEl.appendChild(card);
+  });
+}
+async function start(){
+  chat.innerHTML=''; state={items:[], total:0, delivery:'', slot:'', newCount:0, orders:[], appointments:[], busy:false};
+  renderList(); renderStats();
+  await sleep(250);
+  await botSay(`<b>¡Hola! 👋</b> ${escapeHtml(D.greeting)}`, 450);
+  if(D.kind==='pedido') showMenu(); else showServices();
+}
+function showMenu(){
+  setChips(D.items.map(it=>({label: it.emoji+' '+it.name, onClick:()=>chooseItem(it)})));
+}
+function showServices(){
+  setChips(D.services.map(it=>({label: it.emoji+' '+it.name, onClick:()=>chooseService(it)})));
+}
+async function chooseItem(item){
+  state.busy=true; addUser(item.emoji+' '+item.name); state.items.push(item); state.total+=item.price;
+  await botSay(itemCard(item)+'<br>¿Quieres agregar algo más?', 550);
+  state.busy=false;
+  setChips([{label:'➕ Agregar otro', ghost:true, onClick:async()=>{ await botSay('Claro, ¿qué más te gustaría?',350); showMenu(); }},{label:'✅ Finalizar pedido', primary:true, onClick:askDelivery}]);
+}
+async function askDelivery(){
+  state.busy=true;
+  await botSay('¿Lo prefieres para <b>retiro en tienda</b> o <b>delivery</b>? 🛵', 450);
+  state.busy=false;
+  setChips([{label:'🏪 Retiro en tienda', onClick:()=>setDelivery('Retiro en tienda',0)},{label:'🛵 Delivery (+$2)', onClick:()=>setDelivery('Delivery',2)}]);
+}
+async function setDelivery(label, extra){
+  state.busy=true; addUser(label); state.delivery=label; state.deliveryExtra=extra; state.total+=extra;
+  await botSay('Perfecto. ¿A nombre de quién hago el pedido?', 420);
+  state.busy=false;
+  setChips(D.sampleNames.map(n=>({label:'🙋 '+n, onClick:()=>confirmOrder(n)})));
+}
+async function confirmOrder(name){
+  state.busy=true; addUser(name);
+  const id='#'+String(D.startNumber+state.newCount).padStart(3,'0');
+  const summary=state.items.map(it=>it.name).join(' + ');
+  await botSay(`<b>¡Listo, ${escapeHtml(name)}! 🎉</b> Tu pedido quedó registrado:<div class="card"><b>${escapeHtml(summary)}</b><br>${escapeHtml(state.delivery)}<div class="price">Total de ejemplo: ${formatMoney(state.total)}</div><small>${escapeHtml(D.name)} te confirma el pago y la entrega enseguida.</small></div>`, 650);
+  state.newCount++; state.orders.unshift({id, customer:name, summary, delivery:state.delivery, total:state.total, isNew:true});
+  state.orders.forEach((o,i)=>{ if(i>0) o.isNew=false; });
+  renderStats(); renderList(); state.busy=false;
+  setChips([{label:'🔄 Probar otra vez', primary:true, onClick:async()=>{ addUser('Probar otra vez'); await start(); }}]);
+}
+async function chooseService(service){
+  state.busy=true; addUser(service.emoji+' '+service.name); state.service=service;
+  await botSay(serviceCard(service)+'<br>¿Qué día y hora te quedan bien?', 550);
+  state.busy=false;
+  setChips(D.slots.map(s=>({label:'🗓️ '+s, onClick:()=>setSlot(s)})));
+}
+async function setSlot(slot){
+  state.busy=true; addUser(slot); state.slot=slot;
+  await botSay('Anotado. ¿A nombre de quién aparto la cita?', 420);
+  state.busy=false;
+  setChips(D.sampleNames.map(n=>({label:'🙋 '+n, onClick:()=>confirmAppointment(n)})));
+}
+async function confirmAppointment(name){
+  state.busy=true; addUser(name);
+  const id='C'+String(D.startNumber+state.newCount).padStart(3,'0');
+  await botSay(`<b>¡Listo, ${escapeHtml(name)}! 🎉</b> Tu cita quedó apartada:<div class="card"><b>${escapeHtml(state.service.name)}</b><br>${escapeHtml(state.slot)}<div class="price">${escapeHtml(state.service.priceLabel)}</div><small>${escapeHtml(D.name)} te confirma la cita enseguida.</small></div>`, 650);
+  state.newCount++; state.appointments.unshift({id, customer:name, service:state.service.name, slot:state.slot, isNew:true});
+  state.appointments.forEach((a,i)=>{ if(i>0) a.isNew=false; });
+  renderStats(); renderList(); state.busy=false;
+  setChips([{label:'🔄 Probar otra vez', primary:true, onClick:async()=>{ addUser('Probar otra vez'); await start(); }}]);
+}
+// init static bits
+document.getElementById('benefits').innerHTML=D.benefits.map(b=>`<div class="benefit"><div class="b-emoji">${b.emoji}</div><b>${escapeHtml(b.title)}</b><span>${escapeHtml(b.desc)}</span></div>`).join('');
+// initial sample rows in panel
+if(D.kind==='pedido'){
+  state.orders=[{id:'#'+String(D.startNumber-1).padStart(3,'0'), customer:D.sampleNames[0], summary:D.sampleOrder, delivery:'Retiro en tienda', total:D.sampleTotal, isNew:false}];
+} else {
+  state.appointments=[{id:'C'+String(D.startNumber-1).padStart(3,'0'), customer:D.sampleNames[0], service:D.sampleService, slot:D.slots[0], isNew:false}];
+}
+renderList(); renderStats();
+start();
+</script>
+</body>
+</html>
